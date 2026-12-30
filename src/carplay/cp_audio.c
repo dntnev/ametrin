@@ -224,12 +224,13 @@ static volatile unsigned g_call_gen;      /* +1 at each call's start */
  * one starts after 600-1500 ms (car 2026-12-30: 10 skips filmed, F16, iPhone 17 Pro). The iPhone sends 17 packets
  * (395 ms) at a time: by the clock a whole lot was ignored or taken, up to 0.4 s of the new song with it. So the place in
  * the music is counted, packet by packet, from when the first one after the key comes, and the quiet lasts until
- * SKIP_MS of it, or the milliseconds in /fs/ram3/nbt-cp-skip-ms (100-3000, read at each key: for tuning). A timestamp
+ * SKIP_MS of it, or the milliseconds in /fs/ram3/nbt-cp-skip-ms (100-3000, read at each key: for tuning). 680 was enough
+ * in that F16, but in another car the old one still came through with 800 by the clock, so it stays at 1000. A timestamp
  * jump, if one comes, ends it earlier. Ignored packets are counted in the log; timestamp jumps, marker bits and control
  * port packets are logged too. All of this only wireless (--wireless): over the cable the media is LPCM sent as it plays,
  * and pause / next / previous behave as before. */
 #define SKIP_FILE "/fs/ram3/nbt-cp-skip-ms"
-#define SKIP_MS 680
+#define SKIP_MS 1000
 #define SKIP_LATE_MS 120   /* the count may be this far behind the clock (a late lot); further: the iPhone left a gap */
 enum { QUIET_PAUSE = 1, QUIET_SKIP };
 static struct {
